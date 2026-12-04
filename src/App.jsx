@@ -103,11 +103,11 @@ const S1 = (
       <Rise d={2.2} className="mid">समारंभ</Rise>
     </div>
     <div className="abs names1">
-      <Rise d={3.0} as="span" className="nm">नियती</Rise>
+      <Rise d={3.0} as="span" className="nm">उर्वी</Rise>
       <Rise d={3.4} as="span" className="pop"><Rings /></Rise>
-      <Rise d={3.0} as="span" className="nm">प्रथमेश</Rise>
+      <Rise d={3.0} as="span" className="nm">ऋषिकेश</Rise>
     </div>
-    <Rise d={4.0} className="abs date1">१९.११.२०२७</Rise>
+    <Rise d={4.0} className="abs date1">२०.१२.२०२६</Rise>
     <ScrollHint />
   </>
 )
@@ -118,11 +118,11 @@ const S2 = (
     <div className="abs panel2">
       <Rise d={0.4} className="greet">सप्रेम नमस्कार,<br />आपणांस आग्रहाचे निमंत्रण !</Rise>
       <div className="evt"><Type text="साखरपुडा समारंभ" delay={1.2} speed={90} /></div>
-      <Rise d={2.8} className="gold nameL">कु. नियती</Rise>
-      <Rise d={3.4} className="sub">सौ. लक्ष्मीदेवी व श्री. बंडोपंत पाटील यांची सुकन्या</Rise>
+      <Rise d={2.8} className="gold nameL">कु. उर्वी</Rise>
+      <Rise d={3.4} className="sub">सौ. अमिता व श्री. अनिरुद्ध अभ्यंकर यांची सुकन्या</Rise>
       <Rise d={4.4} className="and">आणि</Rise>
-      <Rise d={5.0} className="gold nameL">चि. प्रथमेश</Rise>
-      <Rise d={5.6} className="sub">सौ. संगिता व श्री. दिनकर गवळी यांचे ज्येष्ठ चिरंजीव</Rise>
+      <Rise d={5.0} className="gold nameL">चि. ऋषिकेश</Rise>
+      <Rise d={5.6} className="sub">सौ. मनिषा व श्री. मनोहर महाडिक यांचे चिरंजीव</Rise>
     </div>
   </>
 )
@@ -133,15 +133,13 @@ const S3 = (
     <div className="abs panel3">
       <div className="head"><Type text="॥ कार्यक्रम ॥" delay={0.3} speed={110} /></div>
       <Flourish d={1.2} />
-      <Rise d={1.6} className="tiny">मिती श्रावण कृ. ०६ शके १९४७</Rise>
-      <Rise d={2.1} className="date">गुरुवार दि. १९/११/२०२७ रोजी</Rise>
-      <Rise d={2.6} className="time">दुपारी १२ वा. ३१ मि.</Rise>
+      <Rise d={2.1} className="date">रविवार दि. २०/१२/२०२६ रोजी</Rise>
+      <Rise d={2.6} className="time">सायंकाळी ६ वा.</Rise>
       <Rise d={3.5} className="head h2">॥ स्थळ ॥</Rise>
       <Flourish d={3.9} />
-      <Rise d={4.3} className="venue">पार्वती मंगल कार्यालय</Rise>
-      <Rise d={4.7} className="addr">कळवण फाटा, सटाणा-मालेगाव रोड<br />सटाणा, ता. सटाणा, जि. नाशिक</Rise>
-      <Rise d={5.3} className="scan">स्थळासाठी कृपया क्यूआर कोड स्कॅन करा.</Rise>
-      <Rise d={5.8} className="qrwrap"><img src={IMG('qr.jpg')} alt="Venue QR code" /></Rise>
+      <Rise d={4.3} className="venue">हॉटेल पार्ले इंटरनॅशनल</Rise>
+      <Rise d={4.7} className="addr">बी. एन. अगरवाल कमर्शियल कॉम्प्लेक्स,<br />विलेपार्ले रेल्वे स्टेशनसमोर,<br />विलेपार्ले (पूर्व), मुंबई – ४०००५७.</Rise>
+      <Rise d={5.4} className="mapwrap"><a className="map" href="https://www.google.com/maps/search/?api=1&query=Hotel+Parle+International+Vile+Parle+East+Mumbai" target="_blank" rel="noreferrer">📍 नकाशावर स्थळ पहा</a></Rise>
     </div>
   </>
 )
@@ -151,11 +149,11 @@ const S4 = (up) => (
     <Bokeh count={14} /><Petals count={10} />
     <div className="abs panel4">
       <Rise d={0.6} className="verse">नाती जन्मोजन्मींची, परमेश्वराने ठरवलेली</Rise>
-      <Rise d={1.5} className="verse">सुदर्शन आणि योगिता यांची जमली जोडी</Rise>
+      <Rise d={1.5} className="verse">उर्वी आणि ऋषिकेश यांची जमली जोडी</Rise>
       <Rise d={2.4} className="verse">प्रेम भरल्या रेशीम गाठीत बांधणारी...</Rise>
       <Rise d={3.6} className="head h2">॥ निमंत्रक ॥</Rise>
       <Flourish d={4.0} />
-      <Rise d={4.5} className="fam">समस्त गवळी आणि<br />पाटील परिवार</Rise>
+      <Rise d={4.5} className="fam">समस्त महाडिक आणि<br />अभ्यंकर परिवार</Rise>
       <Rise d={5.5} className="note">॥ शुभकार्यास आपली उपस्थिती प्रार्थनीय ॥</Rise>
     </div>
     <Rise d={6.5} className="abs again"><button onClick={up}>↑ पुन्हा पहा</button></Rise>
@@ -309,7 +307,7 @@ function Gate({ onOpen }) {
         <Rings />
         <div className="s-a">॥ श्री गणेशाय नमः ॥</div>
         <div className="s-b">साखरपुडा समारंभ</div>
-        <div className="s-c">नियती &amp; प्रथमेश</div>
+        <div className="s-c">उर्वी &amp; ऋषिकेश</div>
         <button className="tap" onClick={go}>निमंत्रण उघडा</button>
         <div className="s-d">वरील बटण दाबा</div>
       </div>

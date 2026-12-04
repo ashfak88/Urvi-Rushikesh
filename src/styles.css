@@ -140,3 +140,5 @@ html,body,#root{overscroll-behavior:none}
 
 /* ---------- living illustration (scene 2) ---------- */
 .live{position:absolute;left:0;bottom:var(--bpad,0px);width:100%;aspect-ratio:720/1280;height:auto;pointer-events:none;transform:scale(1.03) translateY(calc(var(--p,0)*-1.5cqh));transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent 0,#000 12%,#000 93%,transparent);mask-image:linear-gradient(transparent 0,#000 12%,#000 93%,transparent)}
+.mapwrap{margin-top:5cqw}
+.map{display:inline-block;font-weight:800;font-size:3.8cqw;color:#3a1a05;text-decoration:none;background:linear-gradient(#ffe9a0,#d6a032);border-radius:10cqw;padding:2.2cqw 7cqw;box-shadow:0 1.2cqw 2.6cqw #0008;pointer-events:auto}
