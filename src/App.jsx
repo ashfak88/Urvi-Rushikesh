@@ -13,7 +13,7 @@ function Type({ text, delay = 0, speed = 55, className = '' }) {
     }, delay * 1000)
     return () => { clearTimeout(t); clearInterval(iv) }
   }, [text, delay, speed])
-  const chars = useMemo(() => Array.from(text), [text])
+  const chars = useMemo(() => (typeof Intl !== 'undefined' && Intl.Segmenter ? Array.from(new Intl.Segmenter('mr', { granularity: 'grapheme' }).segment(text), (s) => s.segment) : Array.from(text)), [text])
   return <span className={className}>{chars.slice(0, n).join('')}<i className="caret" style={{ opacity: n < chars.length ? 1 : 0 }} /></span>
 }
 
@@ -137,9 +137,9 @@ const S3 = (
       <Rise d={2.6} className="time">सायंकाळी ६ वा.</Rise>
       <Rise d={3.5} className="head h2">॥ स्थळ ॥</Rise>
       <Flourish d={3.9} />
-      <Rise d={4.3} className="venue">हॉटेल पार्ले इंटरनॅशनल</Rise>
+      <Rise d={4.3} className="venue">हॉटेल पार्ले इंटरनॅशनल<br />(क्रिस्टल हॉल)</Rise>
       <Rise d={4.7} className="addr">बी. एन. अगरवाल कमर्शियल कॉम्प्लेक्स,<br />विलेपार्ले रेल्वे स्टेशनसमोर,<br />विलेपार्ले (पूर्व), मुंबई – ४०००५७.</Rise>
-      <Rise d={5.4} className="mapwrap"><a className="map" href="https://www.google.com/maps/search/?api=1&query=Hotel+Parle+International+Vile+Parle+East+Mumbai" target="_blank" rel="noreferrer">📍 नकाशावर स्थळ पहा</a></Rise>
+      <Rise d={5.4} className="mapwrap"><a className="map" href="https://www.google.com/maps/search/?api=1&query=Hotel+Parle+International+Crystal+Hall+Vile+Parle+East+Mumbai" target="_blank" rel="noreferrer">📍 नकाशावर स्थळ पहा</a></Rise>
     </div>
   </>
 )
