@@ -259,26 +259,53 @@ const bgImg = (n) => (<><img className="fill" src={IMG(n)} alt="" /><img classNa
 
 
 /* ---------- opening gate ---------- */
-const Rosette = ({ cx, cy, r }) => (
-  <g transform={`translate(${cx} ${cy})`} fill="none" stroke="url(#gld)" strokeWidth="1.6">
-    {Array.from({ length: 12 }, (_, i) => <ellipse key={i} rx={r * 0.22} ry={r * 0.62} cy={-r * 0.62} transform={`rotate(${i * 30})`} />)}
-    <circle r={r * 0.32} fill="url(#gld)" stroke="none" />
-    <circle r={r} /><circle r={r * 0.86} strokeDasharray="2 4" />
-  </g>
-)
-const DoorArt = () => (
-  <svg viewBox="0 0 200 420" preserveAspectRatio="none" className="door-art">
+const GateDefs = () => (
+  <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
     <defs>
       <linearGradient id="gld" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#ffe9a0" /><stop offset=".5" stopColor="#d6a032" /><stop offset="1" stopColor="#8a5a12" />
+        <stop offset="0" stopColor="#fff1b8" /><stop offset=".45" stopColor="#e2b04a" /><stop offset=".7" stopColor="#b47b1e" /><stop offset="1" stopColor="#ffe08a" />
       </linearGradient>
+      <radialGradient id="pnl" cx=".5" cy=".42" r=".75">
+        <stop offset="0" stopColor="#5e0f1c" /><stop offset=".65" stopColor="#3a0710" /><stop offset="1" stopColor="#22040a" />
+      </radialGradient>
     </defs>
-    <rect x="8" y="8" width="184" height="404" rx="4" fill="none" stroke="url(#gld)" strokeWidth="2.4" />
-    <rect x="15" y="15" width="170" height="390" rx="2" fill="none" stroke="#e8c36a66" strokeWidth="1" />
-    <path d="M30 138V66a70 70 0 0 1 140 0v72z" fill="#00000026" stroke="url(#gld)" strokeWidth="1.8" />
-    <Rosette cx="100" cy="86" r="32" />
-    <rect x="30" y="300" width="140" height="92" rx="2" fill="#00000026" stroke="url(#gld)" strokeWidth="1.6" />
-    {[0, 1, 2].map((r) => [0, 1, 2, 3, 4].map((c) => <circle key={r + '-' + c} cx={46 + c * 27} cy={324 + r * 24} r="2.6" fill="url(#gld)" />))}
+  </svg>
+)
+const Mandala = ({ className }) => (
+  <svg className={className} viewBox="-50 -50 100 100">
+    <g fill="none" stroke="url(#gld)">
+      <circle r="47" strokeWidth="1.2" /><circle r="43" strokeWidth=".6" strokeDasharray="1.5 2.5" />
+      {Array.from({ length: 16 }, (_, i) => <path key={i} d="M0 -41 C7 -33 7 -24 0 -18 C-7 -24 -7 -33 0 -41Z" strokeWidth=".9" transform={`rotate(${i * 22.5})`} />)}
+      <circle r="18" strokeWidth=".9" />
+    </g>
+    {Array.from({ length: 8 }, (_, i) => <path key={i} d="M0 -17 C5 -12 5 -6 0 -3 C-5 -6 -5 -12 0 -17Z" fill="url(#gld)" transform={`rotate(${i * 45 + 22.5})`} />)}
+    <circle r="4.5" fill="url(#gld)" />
+  </svg>
+)
+const Lotus = ({ className }) => (
+  <svg className={className} viewBox="-50 -40 100 60">
+    <g fill="none" stroke="url(#gld)" strokeWidth="1.1">
+      {[-62, -32, 0, 32, 62].map((a) => <path key={a} d="M0 8 C12 -6 10 -22 0 -34 C-10 -22 -12 -6 0 8Z" transform={`rotate(${a} 0 8)`} />)}
+      <path d="M-40 12 Q0 22 40 12" /><path d="M-30 17 Q0 25 30 17" strokeDasharray="1.5 2.5" />
+    </g>
+    <path d="M0 6 C6 -2 5 -12 0 -20 C-5 -12 -6 -2 0 6Z" fill="url(#gld)" />
+  </svg>
+)
+const DoorArt = () => (
+  <>
+    <svg className="door-frame" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <rect x="5" y="2" width="90" height="96" fill="none" stroke="url(#gld)" strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
+      <rect x="9" y="3.6" width="82" height="92.8" fill="none" stroke="#e8c36a55" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+    </svg>
+    <Mandala className="door-top" />
+    <Lotus className="door-bot" />
+  </>
+)
+const Divider = () => (
+  <svg className="divider" viewBox="0 0 200 16">
+    <path d="M10 8H82M118 8H190" stroke="#e2b04a" strokeWidth="1" />
+    <circle cx="6" cy="8" r="1.6" fill="#e2b04a" /><circle cx="194" cy="8" r="1.6" fill="#e2b04a" />
+    <path d="M100 1l7 7-7 7-7-7z" fill="url(#gld)" /><path d="M86 8l5-3.5v7zM114 8l-5-3.5v7z" fill="#e2b04a" />
   </svg>
 )
 const Bell = ({ x, d }) => (
@@ -288,6 +315,14 @@ const Bell = ({ x, d }) => (
     <defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stopColor="#8a5a12" /><stop offset=".5" stopColor="#ffe08a" /><stop offset="1" stopColor="#8a5a12" /></linearGradient></defs>
   </svg>
 )
+function Dust({ count = 26 }) {
+  const items = useMemo(() => Array.from({ length: count }, () => ({
+    x: Math.random() * 100, y: Math.random() * 100, s: 0.5 + Math.random() * 1.3, d: Math.random() * 6, t: 4 + Math.random() * 5,
+  })), [count])
+  return <div className="dust">{items.map((p, i) => (
+    <span key={i} style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.s}cqw`, height: `${p.s}cqw`, animationDelay: `-${p.d}s`, animationDuration: `${p.t}s` }} />
+  ))}</div>
+}
 function Gate({ onOpen }) {
   const [opening, setOpening] = useState(new URLSearchParams(location.search).has('opening'))
   const [gone, setGone] = useState(false)
@@ -299,16 +334,24 @@ function Gate({ onOpen }) {
   if (gone) return null
   return (
     <div className={`gate ${opening ? 'opening' : ''}`}>
+      <GateDefs />
+      <div className="door l"><DoorArt /></div>
+      <div className="door r"><DoorArt /></div>
       <div className="gate-glow" />
-      <div className="door l"><DoorArt /><i className="ring" /></div>
-      <div className="door r"><DoorArt /><i className="ring" /></div>
+      <Dust />
       <div className="toran"><Bell x="14%" d="0s" /><Bell x="40%" d="-.6s" /><Bell x="62%" d="-1.1s" /><Bell x="86%" d="-.3s" /></div>
       <div className="seal">
+        <svg className="seal-frame" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M1 99.5V17Q1 11 9 9.5Q33 6 50 .5Q67 6 91 9.5Q99 11 99 17V99.5Z" fill="url(#pnl)" stroke="url(#gld)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          <path d="M4 97V18.5Q4 13.5 11 12.3Q34 9 50 4.2Q66 9 89 12.3Q96 13.5 96 18.5V97Z" fill="none" stroke="#e8c36a66" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        </svg>
         <Rings />
         <div className="s-a">॥ श्री गणेशाय नमः ॥</div>
-        <div className="s-b">साखरपुडा समारंभ</div>
-        <div className="s-c">उर्वी &amp; ऋषिकेश</div>
-        <button className="tap" onClick={go}>निमंत्रण उघडा</button>
+        <div className="s-b"><span className="s-b1">साखरपुडा</span><span className="s-b2">समारंभ</span></div>
+        <Divider />
+        <div className="s-c">उर्वी <span className="amp">&amp;</span> ऋषिकेश</div>
+        <div className="s-date">रविवार, २० डिसेंबर २०२६</div>
+        <button className="tap" onClick={go}><span>निमंत्रण उघडा</span></button>
         <div className="s-d">वरील बटण दाबा</div>
       </div>
     </div>
